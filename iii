@@ -1,0 +1,151 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Amona 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #fbc2eb, #a18cd1, #6a11cb);
+    overflow: hidden;
+}
+
+/* Card */
+.card {
+    width: 300px;
+    padding: 25px;
+    border-radius: 25px;
+    text-align: center;
+    color: white;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(18px);
+    border: 2px solid rgba(255,255,255,0.3);
+    box-shadow: 0 0 30px rgba(255,105,180,0.5);
+    animation: fadeIn 1.5s ease;
+}
+
+/* Title */
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 32px;
+    margin-bottom: 15px;
+    text-align: center;
+    color: #ff4da6;
+    text-shadow: 0 0 10px rgba(255,255,255,0.8),
+                 0 0 20px rgba(255,105,180,0.6);
+}
+
+/* Big Heart */
+.heart {
+    font-size: 70px;
+    margin: 15px 0;
+    animation: pulse 1.2s infinite;
+}
+
+/* Text */
+p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Emojis floating */
+.emoji {
+    position: absolute;
+    font-size: 18px;
+    animation: float 7s linear infinite;
+}
+
+/* Fireworks */
+.firework {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    animation: explode 1.8s infinite;
+}
+
+/* Animations */
+@keyframes pulse {
+    0% {transform: scale(1);}
+    50% {transform: scale(1.2);}
+    100% {transform: scale(1);}
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh);}
+    100% {transform: translateY(-10vh);}
+}
+
+@keyframes explode {
+    0% {box-shadow: 0 0 5px white;}
+    50% {
+        box-shadow:
+        0 0 25px pink,
+        20px 0 25px violet,
+        -20px 0 25px hotpink,
+        0 20px 25px purple,
+        0 -20px 25px orchid;
+    }
+    100% {box-shadow: 0 0 5px white;}
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.8);}
+    to {opacity: 1; transform: scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Happy Birthday Amona 💖</h1>
+
+    <div class="heart">💖</div>
+
+    <p>
+        To my sweetest Amona 💕<br><br>
+        On your special day, I wish you a life full of magic,
+        love, and beautiful surprises ✨<br><br>
+        May your heart always glow with happiness,
+        and your smile light up the world around you 💖🌸<br><br>
+        You are truly one of a kind 💝
+    </p>
+
+    <p>🎈💐✨💖</p>
+</div>
+
+<script>
+// Emojis
+const emojis = ["💖","🌸","🎉","✨","💕","💐","💝"];
+for(let i=0;i<40;i++){
+    let span = document.createElement("span");
+    span.className = "emoji";
+    span.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+    span.style.left = Math.random()*100 + "vw";
+    span.style.animationDuration = (5 + Math.random()*4) + "s";
+    document.body.appendChild(span);
+}
+
+// Fireworks
+for(let i=0;i<12;i++){
+    let fw = document.createElement("div");
+    fw.className = "firework";
+    fw.style.top = Math.random()*100 + "vh";
+    fw.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(fw);
+}
+</script>
+
+</body>
+</html>
